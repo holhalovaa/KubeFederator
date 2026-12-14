@@ -1,0 +1,55 @@
+erDiagram
+  CLUSTERS ||--o{ OPERATIONS : tracks
+  CLUSTERS ||--o{ FEDERATED_TARGETS : receives
+  FEDERATED_APPS ||--o{ FEDERATED_TARGETS : targets
+
+  CLUSTERS {
+    text id PK
+    text name
+    text context UK
+    text region
+    text environment
+    text provider
+    text labels_json
+    text created_at
+  }
+
+  OPERATIONS {
+    text id PK
+    text cluster_id FK
+    text cluster_name
+    text action
+    text details
+    text status
+    text message
+    text created_at
+    text finished_at
+  }
+
+  FEDERATED_APPS {
+    text id PK
+    text name
+    text namespace
+    text image
+    integer port
+    integer total_replicas
+    text selector_json
+    real cpu_per_replica
+    real memory_gib_per_replica
+    boolean require_ready
+    text strategy
+    integer unplaced_replicas
+    text status
+    text created_at
+    text updated_at
+  }
+
+  FEDERATED_TARGETS {
+    text app_id PK, FK
+    text cluster_id PK, FK
+    integer desired_replicas
+    integer ready_replicas
+    text status
+    text message
+    text last_synced
+  }

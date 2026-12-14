@@ -1,0 +1,29 @@
+# Runtime data and local credentials
+data/*.sqlite3
+data/*.sqlite3-*
+.env
+.env.*
+!.env.example
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temporary LibreOffice / report-generation artifacts
+.uno_*/
+.actual_pages.json
+.appendix_page_map.json
+.figure_pages.json
+.extract_pages.py
+.appendix_pages.py
+.figure_pages.py
+.list_pages.py
+.capture_*

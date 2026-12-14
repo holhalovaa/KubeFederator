@@ -1,0 +1,24 @@
+flowchart LR
+  ENG[Инженер платформы] --> WEB[Web console<br/>HTML · CSS · JavaScript]
+  WEB -->|учётные данные| AUTH[Авторизация<br/>admin · observer]
+  AUTH -->|сессионная cookie| API[Control plane API<br/>app.py]
+  API --> RBAC[Проверка роли<br/>просмотр · управление]
+  RBAC --> API
+  WEB -->|GET mode=demo| DEMO[Сценарии демонстрации<br/>синтетические профили]
+  DEMO --> WEB
+
+  RBAC --> STORE[store.py<br/>профили и состояния]
+  STORE --> DB[(SQLite<br/>кластеры · метки · операции<br/>приложения · цели размещения)]
+
+  RBAC --> POLICY[federation.py<br/>selector · оценка ёмкости<br/>распределение реплик · manifests]
+  POLICY --> QUEUE[Операции по целевым кластерам]
+  QUEUE --> PROVIDER[provider.py<br/>адаптеры инфраструктуры]
+  RBAC --> PROVIDER
+  PROVIDER --> KUBECTL[kubectl CLI]
+  KUBECTL --> CONFIG[kubeconfig]
+  CONFIG --> CLUSTERS[Kubernetes API<br/>кластер A · кластер B · кластер N]
+  CLUSTERS -->|фактическая готовность| API
+
+  PROVIDER --> KIND[kind CLI]
+  KIND --> DOCKER[Docker Engine]
+  DOCKER --> LOCAL[Локальные Kind-кластеры]
